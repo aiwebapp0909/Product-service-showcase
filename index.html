@@ -1,0 +1,197 @@
+<!doctype html>
+<!-- Declares the document type as HTML5 -->
+
+<html lang="en">
+<!-- Root element of the page, language set to English -->
+
+<head>
+    <meta charset="UTF-8">
+    <!-- Allows correct display of characters (é, ñ, symbols, etc.) -->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Makes the layout responsive on mobile devices -->
+
+    <title>Serants.</title>
+    <!-- Text shown in the browser tab -->
+
+    <link rel="stylesheet" href="style.css">
+    <!-- Links your local CSS file -->
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Loads Font Awesome icons (social media icons) -->
+</head>
+
+<body>
+<!-- Everything visible on the website goes inside body -->
+
+    <!-- ===== HEADER ===== -->
+    <header>
+        <!-- Top navigation bar -->
+
+        <a href="#" class="brand">
+            <strong>Sérants.</strong>
+        </a>
+        <!-- Brand / logo text -->
+
+        <div class="menu-btn"></div>
+        <!-- Mobile hamburger menu button -->
+
+        <!-- Navigation menu container -->
+        <div class="navigation">
+            <div class="navigation-items">
+                <!-- Navigation links -->
+                <a href="#"><strong>Home</strong></a>
+                <a href="#"><strong>About</strong></a>
+                <a href="#"><strong>Explore</strong></a>
+                <a href="#"><strong>Gallery</strong></a>
+                <a href="#"><strong>Contact</strong></a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== HERO / SLIDER SECTION ===== -->
+    <section class="home">
+        <!-- Main landing section -->
+
+        <!-- Background videos (slides) -->
+        <video class="video-slide active" src="1.mp4" muted autoplay loop></video>
+        <!-- First video is active by default -->
+
+        <video class="video-slide" src="2.mp4" muted autoplay loop></video>
+        <video class="video-slide" src="3.mp4" muted autoplay loop></video>
+        <video class="video-slide" src="4.mp4" muted autoplay loop></video>
+        <video class="video-slide" src="5.mp4" muted autoplay loop></video>
+
+        <!-- Text content for slide 1 -->
+        <div class="content active">
+            <h1> Where<br> <span>Vision Begins</span></h1>
+            <p>
+                Every creation starts with connection.
+                Textures, emotions, and intuition come together as we translate
+                personal style into a shared vision.
+            </p>
+            <a href="#"> Read More</a>
+        </div>
+
+        <!-- Text content for slide 2 -->
+        <div class="content">
+            <h1>Shaping the <br> <span>Mood</span></h1>
+            <p>
+                Color, movement, and atmosphere guide the design.
+                Through mood, contrast, and creative flow, the green dress begins to take form.
+            </p>
+            <a href="#"> Read More</a>
+        </div>
+
+        <!-- Text content for slide 3 -->
+        <div class="content">
+            <h1> Design in <br> <span>Motion</span></h1>
+            <p>
+                Lines are refined. Silhouettes are sculpted.
+                Fabric meets form as precision and artistry transform concept into structure.
+            </p>
+            <a href="#"> Read More</a>
+        </div>
+
+        <!-- Text content for slide 4 -->
+        <div class="content">
+            <h1>Perfected by <br> <span>Hand</span></h1>
+            <p>
+                Every seam matters. Every detail is intentional.
+                The design becomes a personal statement of craftsmanship.
+            </p>
+            <a href="#"> Read More</a>
+        </div>
+
+        <!-- Text content for slide 5 -->
+        <div class="content">
+            <h1> The <br> <span>Reveal</span></h1>
+            <p>
+                The final moment where everything comes together.
+            </p>
+            <a href="#"> Read More</a>
+        </div>
+
+        <!-- Social media icons -->
+        <div class="media-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+
+        <!-- Slider navigation dots -->
+        <div class="slider-navigation">
+            <div class="nav-btn active"></div>
+            <div class="nav-btn"></div>
+            <div class="nav-btn"></div>
+            <div class="nav-btn"></div>
+            <div class="nav-btn"></div>
+        </div>
+    </section>
+
+
+    <script type="text/javascript">
+    // ===== Responsive Navigation Menu =====
+    const menuBtn = document.querySelector('.menu-btn');
+    const navigation = document.querySelector('.navigation');
+
+    menuBtn.addEventListener('click', () => {
+        menuBtn.classList.toggle('active');
+        navigation.classList.toggle('active');
+    });
+
+    // ===== Home Section Slider =====
+    const btns = document.querySelectorAll('.nav-btn');
+    const slides = document.querySelectorAll('.video-slide');
+    const contents = document.querySelectorAll('.content');
+    const homeSection = document.querySelector('.home');
+
+    let currentSlide = 0;
+    const slideInterval = 10000; // 10 seconds
+    let autoSlide;
+
+    function sliderNav(index) {
+        btns.forEach(btn => btn.classList.remove("active"));
+        slides.forEach(slide => slide.classList.remove("active"));
+        contents.forEach(content => content.classList.remove("active"));
+
+        btns[index].classList.add("active");
+        slides[index].classList.add("active");
+        contents[index].classList.add("active");
+    }
+
+    function startAutoSlide() {
+        clearInterval(autoSlide); // prevent stacking intervals
+        autoSlide = setInterval(() => {
+            currentSlide = (currentSlide + 1) % slides.length;
+            sliderNav(currentSlide);
+        }, slideInterval);
+    }
+
+    // Manual navigation
+    btns.forEach((btn, i) => {
+        btn.addEventListener("click", () => {
+            currentSlide = i;
+            sliderNav(currentSlide);
+            startAutoSlide();
+        });
+    });
+
+    // Pause on hover
+    homeSection.addEventListener('mouseenter', () => {
+        clearInterval(autoSlide);
+    });
+
+    // Resume on leave
+    homeSection.addEventListener('mouseleave', () => {
+        startAutoSlide();
+    });
+
+    // Start slider on load
+    startAutoSlide();
+</script>
+
+
+</body>
+</html>
